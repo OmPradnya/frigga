@@ -1,3 +1,13 @@
+# Summary
+
+This project is a **production-hardened MERN (MongoDB, Express.js, React.js, Node.js) Expense Tracker** engineered with a primary focus on **automated testing, environment isolation, and continuous integration (CI) quality gates**—rather than treating CI/CD and verification as an afterthought to basic CRUD functionality.
+
+Every code change pushed to `main` or opened via a pull request is gated by an automated **GitHub Actions CI pipeline (`.github/workflows/node.js.yml`)** running on clean `ubuntu-latest` (Node.js 22) environments:
+- **Zero-Regression Release Gates:** Enforces static code analysis (`oxlint`), Vite production bundle verification (`npm run build`), backend syntax validation (`node --check`), and end-to-end API integration tests (`node --test`) before changes are considered release-ready.
+- **Isolated Test Database Architecture:** Decouples live application data (`expense_tracker`) from automated CI test runs (`expense_test`) on MongoDB Atlas, enabling destructive integration tests (`POST -> GET -> DELETE` and negative `400` validation checks) to execute on ephemeral ports (`app.listen(0)`) with automatic teardown and zero risk to production state.
+- **Defensive Full-Stack Boundaries:** Pairs Mongoose schema constraints, MongoDB `ObjectId` guards, and centralized Express error-handling middleware with a responsive React client featuring real-time category/keyword filtering, localized (`en-IN`) timestamps, and live total calculations.
+
+
 # MERN Expense Tracker
 
 ![CI Check](https://github.com)
