@@ -130,21 +130,6 @@ Use code with caution.
 <img width="1885" height="824" alt="image" src="https://github.com/user-attachments/assets/3074dad6-0cca-455d-8d81-e38645b889ba" />
 
 
-
-Quick Push Steps
-
-1. Save the screenshot inside your project's screenshots/ folder as ci-pipeline.png.
-2. Paste the Markdown snippet above into Section 4 of README.md.
-3. Commit and push:powershell
-git add screenshots/ci-pipeline.png README.md
-git commit -m "docs: add GitHub Actions CI run screenshot and verification details"
-git push
-Use code with caution.
-Would you like me to do a final check of your live OmPradnya/frigga repository once you push, or give you a short technical interview cheat sheet for your walkthrough?
-Try without personalization
-
-
-
 ![MERN Expense Tracker UI](screenshots/app-demo.png)
 
 ### Quick Walkthrough
