@@ -161,22 +161,25 @@ npm test
 
 ---
 
-## 6. AI Development Experience using Code0
+## 6. Code0 (`frigga.code0`) Usage Experience
 
-1. **Repository Indexing & Architecture Mapping (`Code Graph`)**
-   - **How Code0 Helped:** Connected the local Git repository to Code0's workspace graph to visualize file relationships and trace API calls from `frontend/src/App.jsx` to `backend/server.js`.
-   - **Independent Verification:** Confirmed that every frontend `fetch` URL, HTTP method, and JSON payload key (`title`, `amount`, `category`) matched the backend route handlers.
-   - **Outcome:** Eliminated schema/payload mismatches between frontend and backend before integration testing.
+During development, the **Code0 VS Code extension (`frigga.code0`)** was connected to the workspace and used to generate, structure, and verify the core backend data model and creation pipeline across three focused activities:
 
-2. **Backend REST API & Schema Validation Design**
-   - **How Code0 Helped:** Assisted in structuring the Mongoose `Expense` schema constraints (`required`, `trim`, `maxlength`, `min`, `enum`) alongside centralized Express error-handling middleware.
-   - **Independent Verification:** Tested malformed requests (empty strings, negative amounts, and invalid MongoDB `ObjectId` parameters) via `curl` and browser requests to confirm clean `400`/`404` JSON responses rather than unhandled server crashes.
-   - **Outcome:** Achieved predictable, consistent error responses across all API endpoints.
+1. **Mongoose Data Modeling & Schema Validation (`expenseSchema`)**
+   - **How Code0 Helped:** Generated the `expenseSchema` definition in ES module syntax with strict field-level constraints: `title` (`String`, `required`, `trim`, `maxlength: 80`), `amount` (`Number`, `required`, `min: 0.01`), `category` (`String` enum `['Food', 'Transport', 'Bills', 'Other']` with default `'Other'`), and automatic `{ timestamps: true }`.
+   - **Independent Verification:** Inspected the generated schema rules against invalid edge cases (empty/whitespace-only titles, values below `0.01`, and unsupported category strings) and verified that Mongoose rejects malformed documents before database insertion.
+   - **Outcome:** Established a strongly typed, self-validating MongoDB document structure with built-in `createdAt` tracking.
 
-3. **Automated Integration Test Scaffolding**
-   - **How Code0 Helped:** Helped outline zero-dependency integration tests using Node's built-in `node:test` runner and isolated test database routing (`expense_test`) so automated tests would not collide with live Atlas data.
-   - **Independent Verification:** Executed `npm test` locally against MongoDB Atlas and verified that all assertions passed (`2 passed, 0 failed`) and test documents were cleaned up cleanly.
-   - **Outcome:** Created a fast, repeatable test suite ready for GitHub Actions CI.
+2. **REST Endpoint Scaffolding (`POST /api/expenses`)**
+   - **How Code0 Helped:** Scaffolded the asynchronous `POST /api/expenses` Express route handler to instantiate `new Expense(req.body)`, persist it via `await expense.save()`, and return the newly created document with HTTP status `201`.
+   - **Independent Verification:** Adapted Code0's modular `express.Router()` output directly into our single-file `backend/server.js` architecture (`app.post('/api/expenses', ...)`), then tested live persistence against MongoDB Atlas and automated `node:test` assertions.
+   - **Outcome:** Achieved clean, zero-boilerplate expense creation with accurate `201 Created` JSON responses.
+
+3. **Asynchronous Error Forwarding & Middleware Integration (`next(err)`)**
+   - **How Code0 Helped:** Structured the `try / catch (error) { next(error); }` error-delegation pattern inside the route handler so database and schema validation exceptions propagate cleanly instead of hanging requests or crashing the Node process.
+   - **Independent Verification:** Wired `next(err)` into our centralized Express error-handling middleware in `backend/server.js` and ran negative test cases (`{ title: '', amount: -5 }`) to confirm HTTP `400` JSON `{ error }` responses.
+   - **Outcome:** Guaranteed predictable, standardized error handling across the API boundary and CI test suite.
+
 
 4. **Pre-Submission Security & Code Quality Audit**
    - **How Code0 Helped:** Reviewed repository configuration, `.gitignore` rules, CORS setup, and environment variable handling prior to pushing to a public GitHub repository.
