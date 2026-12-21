@@ -10,7 +10,6 @@ Every code change pushed to `main` or opened via a pull request is gated by an a
 
 # MERN Expense Tracker
 
-![CI Check](https://github.com)
 
 A minimal, full-stack **MERN (MongoDB, Express.js, React.js, Node.js)** Expense Tracker application built with a clean, low-footprint architecture, strict schema validation, centralized error handling, automated integration tests, and cloud persistence via MongoDB Atlas.
 
