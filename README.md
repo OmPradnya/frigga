@@ -1,4 +1,4 @@
-<img width="641" height="528" alt="image" src="https://github.com/user-attachments/assets/4158c97d-9122-4098-8415-fc757ad583a9" />
+![Node.js CI](https://github.com/OmPradnya/frigga/actions/workflows/node.js.yml/badge.svg)
 
 # Summary
 
