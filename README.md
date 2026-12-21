@@ -121,7 +121,7 @@ Open the local URL printed by Vite (typically `http://localhost:5173`) in your b
 ## 4. Screenshots / Demonstration
 <img width="641" height="528" alt="image" src="https://github.com/user-attachments/assets/1bc69e8b-22c0-4fb3-932b-de0ac74a80f5" />
 
-## Database Screenshot
+## Database Screenshot (MongoDB Atlas)
 
 <img width="914" height="707" alt="image" src="https://github.com/user-attachments/assets/527fce1d-3306-4d4e-9e37-06b914e9569d" />
 
