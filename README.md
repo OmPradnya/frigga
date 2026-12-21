@@ -130,8 +130,6 @@ Use code with caution.
 <img width="1885" height="824" alt="image" src="https://github.com/user-attachments/assets/3074dad6-0cca-455d-8d81-e38645b889ba" />
 
 
-![MERN Expense Tracker UI](screenshots/app-demo.png)
-
 ### Quick Walkthrough
 1. Enter an expense title (e.g., `Coffee`), amount (`120`), and select a category (`Food`), then click **Add**.
 2. Verify the item appears immediately at the top of the list with its formatted date/time and updates the **Total (`₹`)** header.
@@ -152,6 +150,9 @@ npm test
 **Verified Test Coverage:**
 - Rejects invalid `POST /api/expenses` payloads (empty title, negative amount) with HTTP `400` and descriptive validation messages.
 - Verifies the full `POST` (`201`) -> `GET` (`200`) -> `DELETE` (`200`) lifecycle end-to-end and cleans up test documents automatically.
+
+<img width="648" height="249" alt="image" src="https://github.com/user-attachments/assets/e9e70b81-fe3e-46f3-9ac1-2acf4a73fc34" />
+
 
 ### Known Limitations
 - **Single-User Scope:** There is currently no user authentication or multi-tenant workspace separation; all records share a single collection.
