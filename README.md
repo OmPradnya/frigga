@@ -161,7 +161,7 @@ npm test
 
 ---
 
-## 6. Usage Experience
+## 6. AI Development Experience using Code0
 
 1. **Repository Indexing & Architecture Mapping (`Code Graph`)**
    - **How Code0 Helped:** Connected the local Git repository to Code0's workspace graph to visualize file relationships and trace API calls from `frontend/src/App.jsx` to `backend/server.js`.
