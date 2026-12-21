@@ -1,3 +1,5 @@
+<img width="641" height="528" alt="image" src="https://github.com/user-attachments/assets/4158c97d-9122-4098-8415-fc757ad583a9" />
+
 # Summary
 
 This project is a **production-hardened MERN (MongoDB, Express.js, React.js, Node.js) Expense Tracker** engineered with a primary focus on **automated testing, environment isolation, and continuous integration (CI) quality gates**—rather than treating CI/CD and verification as an afterthought to basic CRUD functionality.
