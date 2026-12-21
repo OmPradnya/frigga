@@ -121,6 +121,11 @@ Open the local URL printed by Vite (typically `http://localhost:5173`) in your b
 ## 4. Screenshots / Demonstration
 <img width="641" height="528" alt="image" src="https://github.com/user-attachments/assets/1bc69e8b-22c0-4fb3-932b-de0ac74a80f5" />
 
+## Database Screenshot
+
+<img width="914" height="707" alt="image" src="https://github.com/user-attachments/assets/527fce1d-3306-4d4e-9e37-06b914e9569d" />
+
+
 
 * **Production Release Gate Verification:** Demonstrates a successful automated CI run (`node.js.yml`) executing two isolated parallel jobs on `ubuntu-latest` (Node.js 22):
   1. **Frontend Lint & Build:** Verifies dependency integrity (`npm ci`), static code quality (`npm run lint`), and Vite production bundle compilation (`npm run build`).
