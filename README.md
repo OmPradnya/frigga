@@ -119,8 +119,31 @@ Open the local URL printed by Vite (typically `http://localhost:5173`) in your b
 ---
 
 ## 4. Screenshots / Demonstration
+<img width="641" height="528" alt="image" src="https://github.com/user-attachments/assets/1bc69e8b-22c0-4fb3-932b-de0ac74a80f5" />
 
-> *(Save your screenshot at `screenshots/app-demo.png` in the repo root so GitHub displays it below)*
+
+* **Production Release Gate Verification:** Demonstrates a successful automated CI run (`node.js.yml`) executing two isolated parallel jobs on `ubuntu-latest` (Node.js 22):
+  1. **Frontend Lint & Build:** Verifies dependency integrity (`npm ci`), static code quality (`npm run lint`), and Vite production bundle compilation (`npm run build`).
+  2. **Backend Syntax & Tests:** Validates Express server syntax (`node --check server.js`) and executes end-to-end API integration tests (`npm test`) against an isolated `expense_test` database on MongoDB Atlas using encrypted repository secrets.
+Use code with caution.
+<img width="1859" height="837" alt="image" src="https://github.com/user-attachments/assets/67c27f62-ada5-4a20-899c-6d7d61ecf551" />
+<img width="1885" height="824" alt="image" src="https://github.com/user-attachments/assets/3074dad6-0cca-455d-8d81-e38645b889ba" />
+
+
+
+Quick Push Steps
+
+1. Save the screenshot inside your project's screenshots/ folder as ci-pipeline.png.
+2. Paste the Markdown snippet above into Section 4 of README.md.
+3. Commit and push:powershell
+git add screenshots/ci-pipeline.png README.md
+git commit -m "docs: add GitHub Actions CI run screenshot and verification details"
+git push
+Use code with caution.
+Would you like me to do a final check of your live OmPradnya/frigga repository once you push, or give you a short technical interview cheat sheet for your walkthrough?
+Try without personalization
+
+
 
 ![MERN Expense Tracker UI](screenshots/app-demo.png)
 
